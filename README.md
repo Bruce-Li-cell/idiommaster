@@ -45,6 +45,8 @@ npx serve .
 
 ## 在线演示
 
+- GitHub Pages 网址：https://bruce-li-cell.github.io/idiommaster/
+- GitHub 仓库：https://github.com/Bruce-Li-cell/idiommaster
 - WorkBuddy 在线链接：https://idiommaster-hub.app.workbuddy.host/?sharecode=DKSGBOFMQ2
 
 ## 目录结构
