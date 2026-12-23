@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdiomMaster · 习语达人</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --ink:#2b1d14; --soft:#6b5745; --muted:#a08d7a;
+    --amber:#c2410c; --amber-d:#9a3412; --amber-l:#ffedd5;
+    --gold:#b45309; --gold-l:#fef3c7;
+    --teal:#0f766e; --teal-l:#ccfbf1;
+    --paper:#fdfaf6; --card:#fff; --line:#ecdfd0;
+    --shadow:0 12px 34px rgba(120,70,30,.10);
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+  header{background:linear-gradient(135deg,#c2410c,#7c2d12);color:#fff;padding:36px 0 96px;position:relative;overflow:hidden}
+  header::before{content:"“";position:absolute;right:40px;top:-30px;font-family:Georgia,serif;font-size:260px;color:rgba(255,255,255,.06);line-height:1}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-family:Georgia,serif;font-size:26px;font-weight:700}
+  .brand h1{font-size:27px;margin:0}
+  .brand p{margin:2px 0 0;font-size:13px;opacity:.85}
+  .hero{margin-top:20px;max-width:720px}
+  .hero h2{font-size:19px;font-weight:500;margin:0 0 8px}
+  .hero p{margin:0;opacity:.85;font-size:14px}
+
+  .board{margin-top:-56px;position:relative;z-index:2}
+  .daily{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-left:5px solid var(--gold)}
+  .daily .lab{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+  .daily h3{font-family:Georgia,serif;font-size:30px;margin:6px 0 4px;color:var(--amber-d)}
+  .daily .mean{color:var(--soft);font-size:15px}
+  .daily .mean b{color:var(--amber)}
+  .daily .date{font-size:12px;color:var(--muted);margin-top:6px}
+  .daily button{border:none;background:var(--amber);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px}
+  .daily button:hover{background:var(--amber-d)}
+
+  .toolbar{margin-top:18px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:200px;position:relative}
+  .search input{width:100%;padding:11px 14px 11px 40px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;outline:none}
+  .search input:focus{border-color:var(--amber);box-shadow:0 0 0 3px var(--amber-l)}
+  .search::before{content:"⌕";position:absolute;left:14px;top:7px;font-size:21px;color:var(--muted)}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--soft);padding:9px 14px;border-radius:20px;font-size:13px;transition:.15s}
+  .chip:hover{border-color:var(--amber)}
+  .chip.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+  .btn{border:none;padding:11px 16px;border-radius:10px;font-size:14px;font-weight:600}
+  .btn-gold{background:var(--gold-l);color:var(--gold)}
+  .btn-gold:hover{background:#fde68a}
+  .btn-gold.active{background:var(--gold);color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;margin-top:20px}
+  .browse.off{display:none}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px;position:relative;transition:.2s;border-top:4px solid transparent}
+  .card:hover{transform:translateY(-3px);border-top-color:var(--amber)}
+  .card .cat{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 9px;border-radius:6px;background:var(--teal-l);color:var(--teal)}
+  .card .cat.phr{background:#e0e7ff;color:#4338ca}
+  .card .cat.col{background:#fce7f3;color:#9d174d}
+  .card h3{font-family:Georgia,serif;font-size:23px;margin:10px 0 2px;color:var(--amber-d)}
+  .card .ip{font-size:12px;color:var(--muted);font-family:Georgia,serif}
+  .card .me{font-size:15px;font-weight:600;margin:8px 0 2px}
+  .card .me span{font-weight:400;color:var(--soft)}
+  .card .story{font-size:13px;color:var(--soft);background:var(--paper);border-radius:8px;padding:10px 12px;margin-top:10px}
+  .card .story b{color:var(--gold)}
+  .card .dialog{margin-top:10px;font-family:Georgia,serif;font-size:13.5px;color:#3f2d20;border-left:3px solid var(--amber-l);padding-left:12px}
+  .card .dialog i{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-style:normal;font-family:"Microsoft YaHei",sans-serif}
+  .card .tip{font-size:12px;color:var(--gold);margin-top:10px}
+  .fav{position:absolute;top:16px;right:16px;border:none;background:none;font-size:20px;color:#d8c9b8;line-height:1}
+  .fav.on{color:var(--gold)}
+  .empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+
+  /* quiz */
+  .quiz{display:none}
+  .quiz.on{display:block}
+  .qwrap{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:28px;margin-top:20px}
+  .qprog{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}
+  .qbar{height:6px;background:#f1e7db;border-radius:3px;margin-bottom:20px;overflow:hidden}
+  .qbar i{display:block;height:100%;background:var(--amber);width:0;transition:.3s}
+  .qme{font-family:Georgia,serif;font-size:26px;text-align:center;margin:6px 0 4px;color:var(--amber-d)}
+  .qhint{text-align:center;color:var(--muted);font-size:13px;margin-bottom:20px}
+  .qopts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .qopt{padding:15px 18px;border:1.5px solid var(--line);border-radius:11px;text-align:left;font-family:Georgia,serif;font-size:16px;transition:.15s;background:#fff}
+  .qopt:hover{border-color:var(--amber)}
+  .qopt.right{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+  .qopt.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+  .qfb{margin-top:16px;padding:14px 16px;border-radius:10px;font-size:14px;display:none}
+  .qfb.show{display:block}
+  .qfb.good{background:#f0fdf4;color:#15803d}
+  .qfb.bad{background:#fef2f2;color:#b91c1c}
+  .qnext{margin-top:16px;border:none;background:var(--amber);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;display:none}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:38px 0 28px}
+  @media(max-width:620px){.daily{grid-template-columns:1fr}.qopts{grid-template-columns:1fr}.card h3{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">I</div>
+      <div><h1>IdiomMaster</h1><p>习语达人 · 专四专八高频习语与短语动词</p></div>
+    </div>
+    <div class="hero">
+      <h2>地道英语的“密码本”—— 弄懂习语，才真正读懂英语。</h2>
+      <p>收录专四专八常考习语、短语动词与固定搭配。每条配有来源故事、真实对话语境、中文释义与使用提示；每日一习语、收藏夹与闯关自测，让积累变成习惯。</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap board">
+  <div class="daily" id="daily"></div>
+
+  <div class="toolbar">
+    <div class="search"><input id="q" placeholder="检索习语或含义，如 bite the bullet / 全力以赴…"></div>
+    <button class="chip on" data-cat="all">全部</button>
+    <button class="chip" data-cat="idiom">习语</button>
+    <button class="chip" data-cat="phr">短语动词</button>
+    <button class="chip" data-cat="col">固定搭配</button>
+    <button class="btn btn-gold" id="favBtn">⭐ 收藏</button>
+    <button class="btn btn-gold" id="quizBtn">✏️ 习语闯关</button>
+  </div>
+
+  <div class="grid browse" id="grid"></div>
+
+  <div class="quiz" id="quiz">
+    <div class="qwrap">
+      <div class="qprog"><span id="qIdx">第 1 / 8 题</span><span id="qScore">答对 0 题</span></div>
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qme" id="qMe"></div>
+      <div class="qhint">↑ 这个习语是什么意思？</div>
+      <div class="qopts" id="qOpts"></div>
+      <div class="qfb" id="qFb"></div>
+      <button class="qnext" id="qNext">下一题 →</button>
+    </div>
+  </div>
+</div>
+
+<footer>IdiomMaster · 大语言模型及应用课程设计 · 让每一次表达都更地道</footer>
+
+<script>
+const IDIOMS=[
+ {id:"bite the bullet",ip:"/baɪt ðə ˈbʊlɪt/",cat:"idiom",zh:"咬紧牙关；忍痛去做",en:"to force yourself to do something unpleasant or difficult that you have been avoiding",story:"源自战场：在没有麻醉的年代，士兵被迫咬住子弹以忍受手术疼痛。引申为“硬着头皮忍受痛苦去做”。",dialog:"I know the report is due tomorrow — just <b>bite the bullet</b> and finish it tonight.",dialogZh:"我知道报告明天就要交——咬咬牙今晚把它做完吧。",tip:"常用于 bite the bullet and do sth.，强调终于下定决心。"},
+ {id:"a blessing in disguise",ip:"/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/",cat:"idiom",zh:"塞翁失马；因祸得福",en:"something that seems bad at first but results in something good",story:"字面是“伪装的祝福”。17 世纪英国诗人 Dyer 写下“a blessing in disguise”，后广为流传。",dialog:"Losing that job was <b>a blessing in disguise</b> — I found a much better one.",dialogZh:"丢了那份工作反而是件好事——我找到了更好的。",tip:"写作中可用于描述转折，比 lucky 更有文采。"},
+ {id:"hit the nail on the head",ip:"/hɪt ðə neɪl ɒn ðə hed/",cat:"idiom",zh:"一针见血；说得正中要点",en:"to say or do exactly the right thing; to identify the exact cause of a problem",story:"源自木匠用锤子精准敲在钉子头上，一击即中，比喻说话切中要害。",dialog:"You <b>hit the nail on the head</b> — budget is our real problem.",dialogZh:"你说到点子上了——预算才是我们真正的问题。",tip:"近义：to the point；反义：miss the point。"},
+ {id:"let the cat out of the bag",ip:"/let ðə kæt aʊt ɒv ðə bæɡ/",cat:"idiom",zh:"泄露秘密；说漏嘴",en:"to tell a secret, often by accident",story:"源自集市买卖：商贩把猫装进袋子冒充小猪，一旦猫跑出来，骗局便被揭穿。",dialog:"I was trying to keep the party a surprise, but he <b>let the cat out of the bag</b>.",dialogZh:"我本想让聚会保持惊喜，可他说漏了嘴。",tip:"同义：spill the beans。"},
+ {id:"under the weather",ip:"/ˈʌndə ðə ˈweðə/",cat:"idiom",zh:"身体不适；心情不佳",en:"slightly ill or not feeling well",story:"源自航海：水手在恶劣天气下躲到甲板下，身体不适者被称为 under the weather。",dialog:"She's feeling a bit <b>under the weather</b>, so she stayed home.",dialogZh:"她有点不舒服，所以待在家里。",tip:"语气较委婉，常用于口语说明请假原因。"},
+ {id:"on the same page",ip:"/ɒn ðə seɪm peɪdʒ/",cat:"idiom",zh:"意见一致；达成共识",en:"in agreement; having the same understanding of a situation",story:"源自阅读或会议中大家翻到同一页，比喻理解一致、步调统一。",dialog:"Before we start, let's make sure we're all <b>on the same page</b>.",dialogZh:"开始之前，我们先确保大家意见一致。",tip:"商务、学术讨论高频表达。"},
+ {id:"call it a day",ip:"/kɔːl ɪt ə deɪ/",cat:"idiom",zh:"到此为止；收工",en:"to stop working on something, either because it is finished or because you are tired",story:"源自工人结束一天劳作时宣布“今天就到这儿”。",dialog:"We've done enough — let's <b>call it a day</b>.",dialogZh:"我们做得够多了——今天就到这儿吧。",tip:"也可作 call it a night（晚上收工）。"},
+ {id:"in the nick of time",ip:"/ɪn ðə nɪk ɒv taɪm/",cat:"idiom",zh:"恰逢其时；千钧一发之际",en:"just before it is too late; at the last possible moment",story:"nick 古义指“刻痕”，在中世纪计时沙漏上刻痕表示关键时刻，正好卡在那一刻。",dialog:"The fire brigade arrived <b>in the nick of time</b>.",dialogZh:"消防队在千钧一发之际赶到了。",tip:"强调“刚好来得及”，含庆幸语气。"},
+ {id:"cut corners",ip:"/kʌt ˈkɔːnəz/",cat:"idiom",zh:"走捷径；偷工减料",en:"to do something in the easiest or cheapest way, often ignoring rules or quality",story:"源自抄近路时直接切过街角，而非沿正规道路行走。",dialog:"We can't <b>cut corners</b> on safety checks.",dialogZh:"我们不能在安全检查上偷工减料。",tip:"含贬义，写作中可替换 do things carelessly。"},
+ {id:"the ball is in your court",ip:"/ðə bɔːl ɪz ɪn jɔː kɔːt/",cat:"idiom",zh:"该你行动了；球在你这边",en:"it is your responsibility to take the next step or make a decision",story:"源自网球：球落在对方场地，轮到对方击球。",dialog:"I've made my offer — now <b>the ball is in your court</b>.",dialogZh:"我已经提出条件了——现在该你决定了。",tip:"商务谈判、书面沟通常用。"},
+ {id:"once in a blue moon",ip:"/wʌns ɪn ə bluː muːn/",cat:"idiom",zh:"千载难逢；极少地",en:"very rarely",story:"“蓝月亮”指一个月中第二次满月，约每两年半出现一次，故喻指罕见。",dialog:"I eat fast food <b>once in a blue moon</b>.",dialogZh:"我极少吃快餐。",tip:"频率副词短语，作状语。"},
+ {id:"a piece of cake",ip:"/ə piːs ɒv keɪk/",cat:"idiom",zh:"小菜一碟；轻而易举的事",en:"something very easy to do",story:"源自美国口语：像吃一块蛋糕那样简单。1930 年代起广泛流行。",dialog:"The exam was <b>a piece of cake</b> for her.",dialogZh:"考试对她来说是小菜一碟。",tip:"同义：a breeze；反义：a tough nut to crack。"},
+ {id:"burn the midnight oil",ip:"/bɜːn ðə ˈmɪdnaɪt ɔɪl/",cat:"idiom",zh:"开夜车；熬夜学习/工作",en:"to work or study late into the night",story:"源自油灯时代：深夜仍在燃烧灯油，形容彻夜苦读或加班。",dialog:"She's been <b>burning the midnight oil</b> for her thesis.",dialogZh:"她一直为论文开夜车。",tip:"比 stay up late 更形象，写作加分表达。"},
+ {id:"spill the beans",ip:"/spɪl ðə biːnz/",cat:"idiom",zh:"说漏嘴；泄露秘密",en:"to reveal a secret, especially accidentally",story:"源自古希腊投票：用豆子投入陶罐表决，豆子洒出即泄露投票结果。",dialog:"Come on, <b>spill the beans</b> — what happened?",dialogZh:"快说吧——到底发生了什么？",tip:"与 let the cat out of the bag 同义，更口语化。"},
+ {id:"break the ice",ip:"/breɪk ðə aɪs/",cat:"idiom",zh:"打破僵局；破冰",en:"to make people feel more relaxed in a formal or awkward situation",story:"源自破冰船开辟航道，比喻打破社交僵局、开启交流。",dialog:"A joke helped <b>break the ice</b> at the first meeting.",dialogZh:"一个笑话打破了初次见面的僵局。",tip:"icebreaker 名词：破冰活动/话题。"},
+
+ {id:"look up to",ip:"/lʊk ʌp tuː/",cat:"phr",zh:"尊敬；仰慕",en:"to admire or respect someone",story:"up 表“向上”，仰头看某人，喻指敬重。",dialog:"She has always <b>looked up to</b> her grandmother.",dialogZh:"她一直很敬重她的祖母。",tip:"反义：look down on 轻视。"},
+ {id:"look forward to",ip:"/lʊk ˈfɔːwəd tuː/",cat:"phr",zh:"期待；盼望",en:"to feel pleased about something that is going to happen",story:"forward 表示“向前”，向前看即将发生之事。",dialog:"I'm <b>looking forward to</b> hearing from you.",dialogZh:"期待你的回信。",tip:"必考语法点：to 是介词，后接名词或动名词 doing。"},
+ {id:"put up with",ip:"/pʊt ʌp wɪð/",cat:"phr",zh:"忍受；容忍",en:"to tolerate something annoying without complaining",story:"up with 有“承受”意味，把不快的事情扛下来。",dialog:"I can't <b>put up with</b> the noise any longer.",dialogZh:"我再也无法忍受这噪音了。",tip:"同义：tolerate / bear / stand。"},
+ {id:"come up with",ip:"/kʌm ʌp wɪð/",cat:"phr",zh:"想出（主意）；提出",en:"to think of an idea, plan or solution",story:"up 表“浮现”，想法浮出水面。",dialog:"He <b>came up with</b> a brilliant solution.",dialogZh:"他想出了一个绝妙的解决方案。",tip:"专四专八高频，后常接 idea / plan / solution。"},
+ {id:"get down to",ip:"/ɡet daʊn tuː/",cat:"phr",zh:"开始认真做；着手处理",en:"to start giving serious attention to something",story:"down 表“沉下心”，专心投入某事。",dialog:"It's time to <b>get down to</b> business.",dialogZh:"该认真办事了。",tip:"get down to (doing) sth.，to 为介词。"},
+ {id:"run out of",ip:"/rʌn aʊt ɒv/",cat:"phr",zh:"用完；耗尽",en:"to have no more of something left",story:"out 表“耗尽”，东西跑光了。",dialog:"We've <b>run out of</b> milk.",dialogZh:"我们的牛奶喝完了。",tip:"主语通常是人；sth. runs out 则主语是物。"},
+ {id:"carry out",ip:"/ˈkæri aʊt/",cat:"phr",zh:"执行；实施；开展",en:"to carry an action or plan through to completion",story:"out 表“完成、贯彻到底”。",dialog:"The team <b>carried out</b> the experiment successfully.",dialogZh:"团队成功实施了这项实验。",tip:"学术写作高频：carry out research / a survey / an experiment。"},
+ {id:"look into",ip:"/lʊk ˈɪntuː/",cat:"phr",zh:"调查；研究",en:"to investigate something",story:"into 表“深入”，向事情内部看。",dialog:"The police are <b>looking into</b> the case.",dialogZh:"警方正在调查此案。",tip:"同义：investigate（及物动词，无 into）。"},
+ {id:"put off",ip:"/pʊt ɒf/",cat:"phr",zh:"推迟；拖延",en:"to delay doing something",story:"off 表“推开”，把事情往后推。",dialog:"Don't <b>put off</b> your homework until the last minute.",dialogZh:"别把作业拖到最后一刻。",tip:"put off doing sth.；名词可放中间：put the meeting off。"},
+ {id:"break down",ip:"/breɪk daʊn/",cat:"phr",zh:"（机器）出故障；崩溃；分解",en:"to stop working; to collapse; to divide into parts",story:"down 表“倒下”，机器趴下即故障。",dialog:"Our car <b>broke down</b> on the way.",dialogZh:"我们的车在路上抛锚了。",tip:"多义词组：也可指情绪崩溃、化学分解。"},
+ {id:"figure out",ip:"/ˈfɪɡə aʊt/",cat:"phr",zh:"弄明白；解决",en:"to understand something by thinking about it",story:"out 表“理清、算出来”。",dialog:"I can't <b>figure out</b> how this works.",dialogZh:"我搞不懂这东西怎么用。",tip:"口语与写作都高频，= work out。"},
+ {id:"take on",ip:"/teɪk ɒn/",cat:"phr",zh:"承担；呈现；与…较量",en:"to accept a responsibility or challenge; to acquire a quality",story:"on 表“接手”，把任务接到自己身上。",dialog:"She <b>took on</b> too much work.",dialogZh:"她承担了太多工作。",tip:"take on a new look 呈现新面貌。"},
+
+ {id:"make an effort",ip:"/meɪk ən ˈefət/",cat:"col",zh:"作出努力",en:"to try hard to do something",story:"make 与名词搭配表示“进行某动作”，effort 即努力。",dialog:"You should <b>make an effort</b> to arrive on time.",dialogZh:"你应该努力准时到达。",tip:"写作替换 try hard，更正式。"},
+ {id:"pay attention to",ip:"/peɪ əˈtenʃn tuː/",cat:"col",zh:"注意；关注",en:"to focus on something carefully",story:"pay 表“付出”，把注意力付出的动作。",dialog:"Please <b>pay attention to</b> the details.",dialogZh:"请注意细节。",tip:"必考搭配：to 为介词，接 doing。"},
+ {id:"take advantage of",ip:"/teɪk ədˈvɑːntɪdʒ ɒv/",cat:"col",zh:"利用；占…便宜",en:"to make use of an opportunity or resource",story:"advantage 优势，take 表“取得”。",dialog:"We should <b>take advantage of</b> this opportunity.",dialogZh:"我们应该利用这个机会。",tip:"可褒可贬：利用机会／占人便宜。"},
+ {id:"keep an eye on",ip:"/kiːp ən aɪ ɒn/",cat:"col",zh:"留意；照看",en:"to watch something or someone carefully",story:"eye 眼睛，keep an eye on 即“盯住”。",dialog:"Could you <b>keep an eye on</b> my bag?",dialogZh:"能帮我看一下包吗？",tip:"口语高频，含“看管”义。"},
+ {id:"in terms of",ip:"/ɪn tɜːmz ɒv/",cat:"col",zh:"就…而言；从…方面",en:"with regard to; from the point of view of",story:"terms 指“条款、方面”，从某方面来说。",dialog:"<b>In terms of</b> price, this one is better.",dialogZh:"就价格而言，这个更好。",tip:"议论文高分衔接表达，= regarding。"},
+ {id:"on the whole",ip:"/ɒn ðə həʊl/",cat:"col",zh:"总体上；大体上",en:"considering everything; generally",story:"whole 整体，站在整体角度看。",dialog:"<b>On the whole</b>, I agree with the proposal.",dialogZh:"总的来说，我同意这个提议。",tip:"同义：in general / by and large。"},
+ {id:"at stake",ip:"/æt steɪk/",cat:"col",zh:"处于危险中；利害攸关",en:"at risk; something valuable that could be lost",story:"stake 原指赌注，赌注已押上，成败在此一举。",dialog:"His reputation is <b>at stake</b>.",dialogZh:"他的名声岌岌可危。",tip:"常用：what is at stake 利害所在。"},
+ {id:"in the long run",ip:"/ɪn ðə lɒŋ rʌn/",cat:"col",zh:"从长远来看",en:"over a long period of time in the future",story:"run 指一段历程，长远的一段过程。",dialog:"It may cost more, but it saves money <b>in the long run</b>.",dialogZh:"这可能更贵，但从长远看更省钱。",tip:"对比：in the short term 短期。"},
+ {id:"bear in mind",ip:"/beə ɪn maɪnd/",cat:"col",zh:"牢记；记住",en:"to remember a fact or piece of information",story:"bear 有“承载、怀有”义，把信息记在心里。",dialog:"<b>Bear in mind</b> that the deadline is Friday.",dialogZh:"记住截止日期是周五。",tip:"正式用语，相当于 remember。"},
+ {id:"give rise to",ip:"/ɡɪv raɪz tuː/",cat:"col",zh:"引起；导致；产生",en:"to cause something to happen or exist",story:"rise 上升，促成某事“升起”。",dialog:"The policy <b>gave rise to</b> heated debate.",dialogZh:"这项政策引发了激烈辩论。",tip:"学术写作高频，= lead to / cause，后接名词。"}
+];
+const $=s=>document.querySelector(s);
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+let favs=new Set(store.get('idiom_favs',[]));
+let cat='all', favOnly=false, quiz=[], qi=0, qscore=0, answered=false;
+
+const catName={idiom:'习语',phr:'短语动词',col:'固定搭配'};
+function renderDaily(){
+  const d=new Date(), day=Math.floor(d.getTime()/86400000);
+  const it=IDIOMS[day%IDIOMS.length];
+  $('#daily').innerHTML=`<div>
+    <div class="lab">✦ 每日一习语 · Idiom of the Day</div>
+    <h3>${it.id}</h3>
+    <div class="mean">${it.zh} <b>· ${it.en}</b></div>
+    <div class="date">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 · 每天自动更新</div>
+  </div><div><button id="dailySpeak">🔊 听发音</button></div>`;
+  $('#dailySpeak').onclick=()=>speak(it.id);
+}
+function renderGrid(){
+  let list=IDIOMS.filter(w=>{
+    if(cat!=='all'&&w.cat!==cat)return false;
+    if(favOnly&&!favs.has(w.id))return false;
+    const q=$('#q').value.trim().toLowerCase();
+    if(q&&!(w.id.toLowerCase().includes(q)||w.zh.includes(q)||w.en.toLowerCase().includes(q)))return false;
+    return true;
+  });
+  $('#grid').innerHTML=list.length?list.map(w=>`<div class="card">
+    <button class="fav ${favs.has(w.id)?'on':''}" data-id="${w.id}">${favs.has(w.id)?'★':'☆'}</button>
+    <span class="cat ${w.cat}">${catName[w.cat]}</span>
+    <h3>${w.id}</h3><div class="ip">${w.ip}</div>
+    <div class="me">${w.zh} <span>— ${w.en}</span></div>
+    <div class="story"><b>词源小故事 </b>${w.story}</div>
+    <div class="dialog">“${w.dialog}”<i>${w.dialogZh}</i></div>
+    <div class="tip">✦ ${w.tip}</div>
+  </div>`).join(''):`<div class="empty">${favOnly?'收藏夹还是空的，点亮 ☆ 收藏喜欢的习语吧～':'没有找到匹配的习语，换个关键词试试'}</div>`;
+  document.querySelectorAll('.fav').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.id; favs.has(id)?favs.delete(id):favs.add(id);
+    store.set('idiom_favs',[...favs]); renderGrid();
+  });
+}
+function speak(t){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
+
+function buildQuiz(){
+  quiz=[];const pool=[...IDIOMS].sort(()=>Math.random()-.5).slice(0,8);
+  pool.forEach(w=>{
+    const others=IDIOMS.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3);
+    const opts=[w.zh,...others.map(x=>x.zh)].sort(()=>Math.random()-.5);
+    quiz.push({id:w.id,correct:w.zh,opts,en:w.en});
+  });
+  qi=0;qscore=0;showQ();
+}
+function showQ(){
+  const q=quiz[qi];answered=false;
+  $('#qIdx').textContent=`第 ${qi+1} / ${quiz.length} 题`;
+  $('#qScore').textContent=`答对 ${qscore} 题`;
+  $('#qBar').style.width=(qi/quiz.length*100)+'%';
+  $('#qMe').textContent=q.id;
+  $('#qOpts').innerHTML=q.opts.map((o,i)=>`<button class="qopt" data-i="${i}">${o}</button>`).join('');
+  $('#qFb').className='qfb';$('#qNext').style.display='none';
+  document.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>answer(+b.dataset.i,q));
+}
+function answer(i,q){
+  if(answered)return;answered=true;
+  const ok=q.opts[i]===q.correct;
+  document.querySelectorAll('.qopt').forEach((b,j)=>{
+    if(q.opts[j]===q.correct)b.classList.add('right');
+    else if(j===i)b.classList.add('wrong');
+    b.disabled=true;
+  });
+  if(ok)qscore++;
+  $('#qScore').textContent=`答对 ${qscore} 题`;
+  const fb=$('#qFb');fb.className='qfb show '+(ok?'good':'bad');
+  fb.innerHTML=ok?`✓ 正确！${q.id} = ${q.correct}`:`✗ 正确答案是「${q.correct}」。<br>${q.id}: ${q.en}`;
+  $('#qNext').style.display='inline-block';
+  $('#qNext').textContent=qi<quiz.length-1?'下一题 →':'查看结果';
+}
+$('#qNext').onclick=()=>{
+  if(qi<quiz.length-1){qi++;showQ()}
+  else{
+    $('#qBar').style.width='100%';$('#qIdx').textContent='闯关完成';
+    $('#qMe').innerHTML=`本次答对 <b style="color:var(--amber);font-size:30px">${qscore}/${quiz.length}</b> 题`;
+    $('#qOpts').innerHTML='';$('#qFb').className='qfb';$('#qNext').style.display='none';
+    setTimeout(()=>buildQuiz(),2600);
+  }
+};
+
+$('#q').addEventListener('input',renderGrid);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');cat=c.dataset.cat;favOnly=false;$('#favBtn').classList.remove('active');renderGrid();
+});
+$('#favBtn').onclick=()=>{favOnly=!favOnly;$('#favBtn').classList.toggle('active',favOnly);
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+  document.querySelector('.chip[data-cat="all"]').classList.add('on');cat='all';renderGrid()};
+$('#quizBtn').onclick=()=>{
+  const on=$('#quiz').classList.toggle('on');
+  $('#grid').classList.toggle('off',on);
+  $('#quizBtn').classList.toggle('active',on);
+  if(on)buildQuiz();
+};
+renderDaily();renderGrid();
+</script>
+</body>
+</html>
